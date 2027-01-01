@@ -6,6 +6,21 @@ Switchyard is a webhook delivery platform built with FastAPI and PostgreSQL. It 
 
 Phase 0 (project foundation) is in progress.
 
+## Setup
+
+Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+```
+
+## Lint & Format
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+```
+
 ## License
 
 TBD
