@@ -27,7 +27,7 @@ uv run alembic upgrade head
 uv run uvicorn switchyard.main:app --reload
 ```
 
-If port `5432` is already used on your machine, set a different `POSTGRES_PORT` and update `DATABASE_URL` and `TEST_DATABASE_URL` in `.env`.
+Docker Compose maps PostgreSQL to host port `5433` by default to avoid conflicting with a local PostgreSQL install on `5432`. If needed, override `POSTGRES_PORT`, `DATABASE_URL`, and `TEST_DATABASE_URL` in `.env`.
 
 Check liveness and database readiness:
 
@@ -69,12 +69,12 @@ uv run pytest -v
 To run PostgreSQL integration and migration tests locally, set `TEST_DATABASE_URL` (pointing to `switchyard_test`, not your dev database):
 
 ```powershell
-$env:TEST_DATABASE_URL = "postgresql+asyncpg://switchyard:switchyard@localhost:5432/switchyard_test"
+$env:TEST_DATABASE_URL = "postgresql+asyncpg://switchyard:switchyard@localhost:5433/switchyard_test"
 uv run pytest -v
 ```
 
 ```bash
-TEST_DATABASE_URL="postgresql+asyncpg://switchyard:switchyard@localhost:5432/switchyard_test" uv run pytest -v
+TEST_DATABASE_URL="postgresql+asyncpg://switchyard:switchyard@localhost:5433/switchyard_test" uv run pytest -v
 ```
 
 ### Lint & Format

@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     environment: Literal["local", "test", "production"] = "local"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
-    database_url: str = "postgresql+asyncpg://switchyard:switchyard@localhost:5432/switchyard"
+    database_url: str = "postgresql+asyncpg://switchyard:switchyard@localhost:5433/switchyard"
     db_pool_size: int = Field(default=5, ge=1)
     db_max_overflow: int = Field(default=10, ge=0)
     db_pool_timeout_seconds: float = Field(default=30.0, gt=0)
