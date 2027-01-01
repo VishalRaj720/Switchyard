@@ -12,7 +12,29 @@ Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
+cp .env.example .env
 ```
+
+## Local PostgreSQL
+
+```bash
+docker compose up -d postgres
+docker compose ps
+```
+
+To stop PostgreSQL (keeping data):
+
+```bash
+docker compose down
+```
+
+To reset the database volume (destroys local data):
+
+```bash
+docker compose down -v
+```
+
+A dedicated `switchyard_test` database is created automatically on first startup for running database and migration tests.
 
 ## Lint & Format
 
