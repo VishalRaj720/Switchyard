@@ -36,6 +36,15 @@ docker compose down -v
 
 A dedicated `switchyard_test` database is created automatically on first startup for running database and migration tests.
 
+## Database Migrations
+
+```bash
+uv run alembic upgrade head
+uv run alembic current
+uv run alembic revision --autogenerate -m "describe change"
+uv run alembic downgrade -1
+```
+
 ## Run the API
 
 ```bash
