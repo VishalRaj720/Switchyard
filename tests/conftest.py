@@ -10,5 +10,8 @@ from switchyard.main import create_app
 async def client() -> AsyncIterator[AsyncClient]:
     app = create_app()
     transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://testserver") as async_client:
+    async with (
+        app.router.lifespan_context(app),
+        AsyncClient(transport=transport, base_url="http://testserver") as async_client,
+    ):
         yield async_client

@@ -42,10 +42,11 @@ A dedicated `switchyard_test` database is created automatically on first startup
 uv run uvicorn switchyard.main:app --reload
 ```
 
-Check liveness:
+Check liveness and database readiness:
 
 ```bash
 curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/health/ready
 ```
 
 ## Lint & Format
