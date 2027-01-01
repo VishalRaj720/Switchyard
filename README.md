@@ -2,54 +2,32 @@
 
 Switchyard is a webhook delivery platform built with FastAPI and PostgreSQL. It accepts events over HTTP, stores them durably, and delivers them asynchronously to subscribed endpoints with retries, lease-based workers, and attempt history.
 
-## Status
+## Current Status
 
-Phase 0 (project foundation) is in progress.
+Project foundation is in place:
 
-## Setup
+- Python 3.14+, `uv`, and `ruff`
+- Typed runtime settings via `pydantic-settings`
+- Docker Compose for local PostgreSQL 16 (no Redis or external broker)
+- FastAPI app with `GET /health` (liveness) and `GET /health/ready` (database readiness)
+- Async SQLAlchemy 2.x engine and session factory
+- Async Alembic migrations with baseline revision
+- `pytest` unit and PostgreSQL integration test setup
+- GitHub Actions CI workflow
 
-Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/).
+## Quickstart
+
+Requires Python 3.14+, [uv](https://docs.astral.sh/uv/), and Docker.
 
 ```bash
 uv sync
 cp .env.example .env
-```
-
-## Local PostgreSQL
-
-```bash
 docker compose up -d postgres
-docker compose ps
-```
-
-To stop PostgreSQL (keeping data):
-
-```bash
-docker compose down
-```
-
-To reset the database volume (destroys local data):
-
-```bash
-docker compose down -v
-```
-
-A dedicated `switchyard_test` database is created automatically on first startup for running database and migration tests.
-
-## Database Migrations
-
-```bash
 uv run alembic upgrade head
-uv run alembic current
-uv run alembic revision --autogenerate -m "describe change"
-uv run alembic downgrade -1
-```
-
-## Run the API
-
-```bash
 uv run uvicorn switchyard.main:app --reload
 ```
+
+If port `5432` is already used on your machine, set a different `POSTGRES_PORT` and update `DATABASE_URL` and `TEST_DATABASE_URL` in `.env`.
 
 Check liveness and database readiness:
 
@@ -58,7 +36,48 @@ curl http://127.0.0.1:8000/health
 curl http://127.0.0.1:8000/health/ready
 ```
 
-## Lint & Format
+## Common Commands
+
+### Local PostgreSQL
+
+```bash
+docker compose up -d postgres
+docker compose ps
+docker compose down        # stop, keep data
+docker compose down -v     # stop and wipe local data volume
+```
+
+A dedicated `switchyard_test` database is created on first volume initialization for database and migration tests.
+
+### Database Migrations
+
+```bash
+uv run alembic upgrade head
+uv run alembic current
+uv run alembic revision --autogenerate -m "describe change"
+uv run alembic downgrade -1
+```
+
+### Tests
+
+Unit tests run without PostgreSQL:
+
+```bash
+uv run pytest -v
+```
+
+To run PostgreSQL integration and migration tests locally, set `TEST_DATABASE_URL` (pointing to `switchyard_test`, not your dev database):
+
+```powershell
+$env:TEST_DATABASE_URL = "postgresql+asyncpg://switchyard:switchyard@localhost:5432/switchyard_test"
+uv run pytest -v
+```
+
+```bash
+TEST_DATABASE_URL="postgresql+asyncpg://switchyard:switchyard@localhost:5432/switchyard_test" uv run pytest -v
+```
+
+### Lint & Format
 
 ```bash
 uv run ruff check .
