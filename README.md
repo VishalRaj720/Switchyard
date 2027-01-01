@@ -36,6 +36,18 @@ docker compose down -v
 
 A dedicated `switchyard_test` database is created automatically on first startup for running database and migration tests.
 
+## Run the API
+
+```bash
+uv run uvicorn switchyard.main:app --reload
+```
+
+Check liveness:
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
 ## Lint & Format
 
 ```bash
