@@ -18,7 +18,7 @@ async def test_health_ready_returns_200_when_db_ok(
     async def fake_check(_engine: AsyncEngine) -> bool:
         return True
 
-    monkeypatch.setattr("switchyard.main.check_db_connection", fake_check)
+    monkeypatch.setattr("switchyard.app.repositories.health.check_db_connection", fake_check)
 
     response = await client.get("/health/ready")
 
@@ -33,7 +33,7 @@ async def test_health_ready_returns_503_when_db_unavailable(
     async def fake_check(_engine: AsyncEngine) -> bool:
         return False
 
-    monkeypatch.setattr("switchyard.main.check_db_connection", fake_check)
+    monkeypatch.setattr("switchyard.app.repositories.health.check_db_connection", fake_check)
 
     response = await client.get("/health/ready")
 
