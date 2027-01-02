@@ -13,3 +13,6 @@ __pycache__
 docker
 tests
 docker-compose.yml
+
+.postman/
+postman/
